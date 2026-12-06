@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track household filters and maintenance schedules.">
+  <title>Home Filter & Maintenance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div>
+        <p class="eyebrow">HOUSEHOLD ORGANIZATION</p>
+        <h1>Home Maintenance Tracker</h1>
+        <p class="subtitle">Keep track of your filters and stay ahead of replacements.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="dashboard" aria-label="Maintenance summary">
+      <article class="summary-card">
+        <span class="summary-label">Total Items</span>
+        <strong id="totalItems">0</strong>
+      </article>
+
+      <article class="summary-card">
+        <span class="summary-label">Due Soon</span>
+        <strong id="dueSoon">0</strong>
+      </article>
+
+      <article class="summary-card">
+        <span class="summary-label">Overdue</span>
+        <strong id="overdue">0</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Add Maintenance Item</h2>
+          <p>Enter a filter or replaceable household part.</p>
+        </div>
+      </div>
+
+      <form id="maintenanceForm">
+        <input type="hidden" id="editId">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="itemName">Item Name</label>
+            <input
+              type="text"
+              id="itemName"
+              placeholder="Example: HVAC Air Filter"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location or Equipment</label>
+            <input
+              type="text"
+              id="location"
+              placeholder="Example: Hallway Return"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="installDate">Last Replacement Date</label>
+            <input type="date" id="installDate" required>
+          </div>
+
+          <div class="form-group">
+            <label for="interval">Replacement Interval (Days)</label>
+            <input
+              type="number"
+              id="interval"
+              min="1"
+              placeholder="Example: 90"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitButton">Add Item</button>
+          <button type="button" id="cancelEdit" class="secondary-button" hidden>
+            Cancel
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading list-heading">
+        <div>
+          <h2>Maintenance Schedule</h2>
+          <p>Review upcoming and overdue replacements.</p>
+        </div>
+
+        <div class="sort-control">
+          <label for="sortOrder">Sort by:</label>
+          <select id="sortOrder">
+            <option value="date">Next due date</option>
+            <option value="name">Item name</option>
+            <option value="status">Maintenance status</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="maintenanceList" class="maintenance-list">
+        <p class="empty-message">Loading maintenance items...</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Home Filter & Maintenance Tracker</p>
+      <p>Stay organized. Keep your home maintained.</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
